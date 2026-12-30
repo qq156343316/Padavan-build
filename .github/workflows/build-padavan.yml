@@ -49,6 +49,7 @@ jobs:
         KERNEL: 3.4
       run: |
         cd /opt/rt-n56u/trunk && sed -i 's#https://gomirrors.org/dl/go/#https://dl.google.com/go/#g' tools/Makefile
+        sed -i 's#https://bintray.com/htop/source/download_file?file_path=htop-3.0.2.tar.gz#https://github.com/htop-dev/htop/archive/refs/tags/3.0.2.tar.gz#' user/htop/Makefile
         if [ ! -f configs/templates/$TNAME.config ] ; then
         echo "configs/templates/$TNAME.config not found "
         exit 1
@@ -120,6 +121,11 @@ jobs:
         #echo "自定义项=y" >> .config
         #########################################################################################
         sudo ./clear_tree
+        cd user/htop
+        sudo curl -fsSL --retry 3 -o htop-3.0.2.tar.gz https://github.com/htop-dev/htop/archive/refs/tags/3.0.2.tar.gz
+        sudo tar zxf htop-3.0.2.tar.gz
+        cd htop-3.0.2 && sudo sh autogen.sh
+        cd /opt/rt-n56u/trunk
         sudo ./build_firmware_modify $TNAME 0
         sudo mv -f images/*.trx /opt/images/
     - name : Upload packages
