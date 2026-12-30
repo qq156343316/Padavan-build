@@ -144,7 +144,7 @@ jobs:
         echo "CONFIG_FIRMWARE_INCLUDE_DROPBEAR=y" >> .config #保留轻量SSH
         echo "CONFIG_FIRMWARE_INCLUDE_OPENSSH=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_SFTP=n" >> .config
-        echo "CONFIG_FIRMWARE_INCLUDE_HTTPS=n" >> .config
+        echo "CONFIG_FIRMWARE_INCLUDE_HTTPS=y" >> .config #启用 HTTPS/OpenSSL 库（Shadowsocks 的 libcurl 依赖）
         echo "CONFIG_FIRMWARE_INCLUDE_DDNS_SSL=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_EAP_PEAP=n" >> .config
         echo "CONFIG_FIRMWARE_INCLUDE_SMBD=n" >> .config
